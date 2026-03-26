@@ -118,11 +118,25 @@ public class BLPModel {
         System.out.println(">ACTION: " + subject.name + " WRITE " + object.name + "....." );
         if(position(object.level) >= position(subject.currLevel)){
             System.out.println(">ALLOW: Object Level (" + object.level + ") >= Subject Current Level (" + subject.currLevel + ")");
+            return true;
         }
         System.out.println("> DENY: Object Level (" + object.level + ") < Subject Current Level (" + subject.currLevel + ") !!!" );
         System.out.println(">INFO: No Write Down Condition Violated !!!");
         return false;
     }
+    /*
+    public boolean write(String subj, String obj){
+        Subj subject = getSubj(subj);
+        Obj object = getObj(obj);
+        if(subject == null || object == null) return false;
+        System.out.println(">ACTION: " + subject.name + " WRITE " + object.name + "....." );
+        if(position(object.level) >= position(subject.currLevel)){
+            System.out.println(">ALLOW: Object Level (" + object.level + ") >= Subject Current Level (" + subject.currLevel + ")");
+        }
+        System.out.println("> DENY: Object Level (" + object.level + ") < Subject Current Level (" + subject.currLevel + ") !!!" );
+        System.out.println(">INFO: No Write Down Condition Violated !!!");
+        return false;
+    } */
     public void display(){
         System.out.println("------- Current BLP State --------");
         for (Subj subj : subjects) {
